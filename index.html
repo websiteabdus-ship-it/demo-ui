@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Banking UI – Full Active</title>
+
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Arial}
+body{margin:0;background:#f8fafc}
+.hidden{display:none}
+
+:root{
+  --yellow:#facc15;
+  --yellow-dark:#eab308;
+  --yellow-soft:#fef3c7;
+  --danger:#ef4444;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(180deg,var(--yellow),var(--yellow-dark));
+  padding:18px 16px 90px;
+}
+.header-top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800}
+.user{font-size:14px}
+
+/* SALDO */
+.saldo-card{
+  margin-top:14px;
+  background:rgba(255,255,255,.75);
+  border-radius:18px;
+  padding:16px;
+}
+.saldo-line{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.eye{cursor:pointer;font-size:18px}
+
+/* QUICK */
+.quick-wrap{margin:-48px 16px 12px}
+.quick{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  background:var(--yellow-dark);
+  padding:14px;
+  border-radius:22px;
+}
+.qitem{
+  background:#fff;
+  border-radius:18px;
+  text-align:center;
+  padding:14px 6px;
+  font-size:12px;
+  cursor:pointer;
+}
+.qitem b{font-size:22px;display:block}
+
+/* CONTENT */
+.content{
+  background:#fff;
+  border-radius:26px 26px 0 0;
+  padding:18px 16px 190px;
+}
+
+/* PROMO */
+.promo{overflow:hidden;margin-bottom:18px}
+.promo-track{
+  display:flex;gap:12px;
+  animation:slide 14s linear infinite;
+}
+.promo-card{
+  min-width:220px;
+  background:var(--yellow);
+  border-radius:18px;
+  padding:16px;
+  font-weight:700;
+}
+@keyframes slide{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px 12px;
+}
+.item{text-align:center;font-size:12px;cursor:pointer}
+.icon{
+  width:56px;height:56px;
+  background:var(--yellow-soft);
+  border-radius:18px;
+  margin:0 auto 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  position:relative;
+}
+.dot{
+  position:absolute;
+  top:6px;right:6px;
+  width:10px;height:10px;
+  background:var(--danger);
+  border-radius:50%;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;bottom:0;left:0;right:0;
+  height:78px;background:#fff;
+  display:flex;justify-content:space-around;align-items:center;
+}
+.nav{cursor:pointer;text-align:center;font-size:12px}
+.icon-nav{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.active .icon-nav{background:var(--yellow)}
+
+/* QRIS FLOAT — DITURUNKAN & RAPI */
+.qris-float{
+  position:fixed;
+  bottom:52px; /* ← lebih ke bawah */
+  left:50%;
+  transform:translateX(-50%);
+  width:68px;height:68px;
+  background:var(--yellow);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  box-shadow:0 10px 22px rgba(0,0,0,.28);
+  cursor:pointer;
+  z-index:95;
+}
+
+/* MODAL */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.45);
+  display:none;
+  align-items:center;justify-content:center;
+  z-index:100;
+}
+.modal{
+  background:#fff;width:90%;max-width:360px;
+  border-radius:20px;padding:18px;
+}
+input{
+  width:100%;padding:12px;
+  border-radius:14px;border:1px solid #e5e7eb;
+  margin:8px 0;
+}
+.btn{
+  background:var(--yellow);
+  padding:12px;border-radius:16px;
+  text-align:center;font-weight:700;
+  margin-top:10px;cursor:pointer;
+}
+.center{text-align:center}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand">Demo Abdus Salam</div>
+      <div class="user">Hai, Abdus Salam</div>
+    </div>🔔
+  </div>
+
+  <div class="saldo-card">
+    Saldo Rekening
+    <div class="saldo-line">
+      <b id="saldoText">Rp ••••••••</b>
+      <span class="eye" onclick="toggleSaldo()">👁️</span>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK -->
+<div class="quick-wrap">
+  <div class="quick">
+    <div class="qitem" onclick="openTransfer()"><b>↔</b>Transfer</div>
+    <div class="qitem" onclick="popup('BRIVA')"><b>VA</b>BRIVA</div>
+    <div class="qitem" onclick="popup('E-Wallet')"><b>👛</b>E-Wallet</div>
+    <div class="qitem" onclick="popup('Pulsa')"><b>📱</b>Pulsa</div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="content">
+  <div class="promo">
+    <div class="promo-track">
+      <div class="promo-card">🔥 Cashback QRIS</div>
+      <div class="promo-card">💸 Gratis Admin</div>
+      <div class="promo-card">🎁 Reward Wallet</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="item" onclick="popup('Top Up')"><div class="icon"><span class="dot"></span>💳</div>Top Up</div>
+    <div class="item" onclick="popup('Tagihan')"><div class="icon"><span class="dot"></span>🧾</div>Tagihan</div>
+    <div class="item" onclick="popup('Setor & Tarik')"><div class="icon">🏧</div>Setor & Tarik</div>
+    <div class="item" onclick="popup('Lifestyle')"><div class="icon"><span class="dot"></span>🛍️</div>Lifestyle</div>
+    <div class="item" onclick="popup('Debit Virtual')"><div class="icon">💳</div>Debit Virtual</div>
+    <div class="item" onclick="popup('Catatan')"><div class="icon">📒</div>Catatan</div>
+    <div class="item" onclick="popup('Investasi')"><div class="icon">🌱</div>Investasi</div>
+    <div class="item" onclick="popup('Donasi')"><div class="icon">❤️</div>Donasi</div>
+  </div>
+</div>
+
+<!-- MUTASI -->
+<div id="mutasi" class="content hidden">
+  <h3>Mutasi / Transaksi</h3>
+  <p>• Transfer keluar Rp 150.000</p>
+  <p>• Top Up E-Wallet Rp 50.000</p>
+  <p>• QRIS Merchant Rp 25.000</p>
+</div>
+
+<!-- AKUN -->
+<div id="akun" class="content hidden">
+  <h3>Profil</h3>
+  Nama: Abdus Salam<br>
+  No Rek: 1234••••
+</div>
+
+<!-- QRIS FLOAT -->
+<div class="qris-float" onclick="openQRIS()">🔳</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav active" onclick="nav('home',this)"><div class="icon-nav">🏠</div>Home</div>
+  <div class="nav" onclick="nav('mutasi',this)"><div class="icon-nav">📄</div>Mutasi</div>
+  <div class="nav" onclick="popup('Favorit')"><div class="icon-nav">⭐</div>Favorit</div>
+  <div class="nav" onclick="nav('akun',this)"><div class="icon-nav">👤</div>Akun</div>
+</div>
+
+<!-- TRANSFER -->
+<div class="overlay" id="transfer">
+  <div class="modal">
+    <h3>Transfer</h3>
+    <input placeholder="Rekening Tujuan">
+    <input placeholder="Jumlah (Rp)">
+    <div class="btn" onclick="closeAll()">Kirim</div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="overlay" id="popup">
+  <div class="modal center">
+    <div id="popupText"></div><br>
+    <div class="btn" onclick="closeAll()">Tutup</div>
+  </div>
+</div>
+
+<input type="file" id="qrisFile" accept="image/*" hidden>
+
+<script>
+const SALDO = "Rp 5.250.000.000";
+let saldoVisible = localStorage.getItem("saldoVisible") === "true";
+
+function renderSaldo(){
+  saldoText.innerText = saldoVisible ? SALDO : "Rp ••••••••";
+}
+function toggleSaldo(){
+  saldoVisible = !saldoVisible;
+  localStorage.setItem("saldoVisible", saldoVisible);
+  renderSaldo();
+}
+renderSaldo();
+
+function popup(t){
+  popupText.innerText=t+" (Demo)";
+  popupBox.style.display="flex";
+}
+function openTransfer(){ transfer.style.display="flex"; }
+function closeAll(){
+  transfer.style.display="none";
+  popupBox.style.display="none";
+}
+function nav(id,el){
+  document.querySelectorAll('.content').forEach(c=>c.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+function openQRIS(){ qrisFile.click(); }
+
+const popupBox=document.getElementById('popup');
+</script>
+
+</body>
+</html>
